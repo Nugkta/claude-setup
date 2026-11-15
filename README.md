@@ -4,11 +4,28 @@ Personal Claude Code configuration, kept here so it can be restored on any machi
 
 ## What's in here
 
-- `skills/deep-planning/` — user-level skill (`~/.claude/skills/deep-planning/`)
-- `skills/use-opus-4-6/` — user-level skill (`~/.claude/skills/use-opus-4-6/`): Claude does the thinking, then an Opus 4.6 subagent rewrites the final report for readability. Needs `agents/opus-4-6-writer.md`.
-- `agents/opus-4-6-writer.md` — rewriter subagent pinned to `claude-opus-4-6` (`~/.claude/agents/opus-4-6-writer.md`), used by `use-opus-4-6`
+### Skills (`~/.claude/skills/`)
+
+- `skills/deep-planning/` — deep, context-first questioning of a plan or design before implementation; only runs when you name it ("deep planning", `/deep-planning`)
+- `skills/writing-experiment-reports/` — writes up a finished experiment or analysis as a report that follows the order you actually worked, in chat, markdown or HTML. `template.html` is the starter for HTML reports.
+- `skills/use-opus-4-6/` — Claude does the thinking, then an Opus 4.6 subagent rewrites the final report for readability. Needs `agents/opus-4-6-writer.md`.
+
+### Subagents (`~/.claude/agents/`)
+
+- `agents/fable-specialist.md` — Fable subagent for hard reasoning: substantial implementation, architecture, complex debugging, code audits, scientific analysis. The delegation policy in `CLAUDE-csf.md` and `CLAUDE-isam.md` sends work here.
+- `agents/opus-4-6-writer.md` — rewriter subagent pinned to `claude-opus-4-6`, used by `use-opus-4-6`
+
+### Settings and CLAUDE.md templates
+
 - `claude/settings.json` — template of `~/.claude/settings.json` (plugin list, model, permissions, UI prefs)
 - `CLAUDE-mac.md` — project `CLAUDE.md` template used on the Mac (documentation standards, lab notebook protocol, general working rules)
+- `CLAUDE-csf.md` — `CLAUDE.md` template used on CSF3 (UV environment, which model to delegate which work to, fable-specialist delegation policy)
+- `CLAUDE-isam.md` — `CLAUDE.md` template used on Isambard; same structure as `CLAUDE-csf.md`
+
+### Scripts
+
+- `scripts/gpu-reserve.sh` — Slurm job that holds one GPU for 24 hours and resubmits itself after a delay (default `14h`, or pass one as the first argument), so a reservation is always queued. The resubmit path inside is hard-coded to the Isambard home directory (`/home/u6tn/han00.u6tn/gpu-reserve.sh`).
+- `scripts/gpu-status.sh` — shows whether a `gpu-reserve` job is running, on which node, and the `srun` command to open a shell on it
 
 ## What's deliberately NOT in here
 
@@ -19,17 +36,15 @@ Personal Claude Code configuration, kept here so it can be restored on any machi
 
 ## Restoring on a new machine
 
-### 1. Skills
+### 1. Skills and subagents
 
 ```bash
-mkdir -p ~/.claude/skills
-cp -r skills/deep-planning ~/.claude/skills/
-cp -r skills/use-opus-4-6 ~/.claude/skills/
-
-# the subagent that use-opus-4-6 calls
-mkdir -p ~/.claude/agents
-cp agents/opus-4-6-writer.md ~/.claude/agents/
+mkdir -p ~/.claude/skills ~/.claude/agents
+cp -r skills/* ~/.claude/skills/
+cp agents/*.md ~/.claude/agents/
 ```
+
+Copy them together: `use-opus-4-6` needs `opus-4-6-writer`, and the CSF3/Isambard `CLAUDE.md` delegation policy needs `fable-specialist`.
 
 ### 2. Settings
 
@@ -57,6 +72,14 @@ Copy `claude/settings.json` to `~/.claude/settings.json` (or merge it into an ex
 /plugin install codex@openai-codex
 /plugin install paper-writer@paper-writer
 ```
+
+### 4. CLAUDE.md
+
+Copy the `CLAUDE-<machine>.md` for this machine to wherever that machine's `CLAUDE.md` lives, renamed to `CLAUDE.md`.
+
+### 5. GPU scripts (Isambard)
+
+Copy `scripts/gpu-reserve.sh` and `scripts/gpu-status.sh` to your home directory, then start a reservation with `sbatch ~/gpu-reserve.sh` and check it with `bash ~/gpu-status.sh`.
 
 ## Updating this repo
 
