@@ -5,6 +5,8 @@ Personal Claude Code configuration, kept here so it can be restored on any machi
 ## What's in here
 
 - `skills/deep-planning/` — user-level skill (`~/.claude/skills/deep-planning/`)
+- `skills/use-opus-4-6/` — user-level skill (`~/.claude/skills/use-opus-4-6/`): Claude does the thinking, then an Opus 4.6 subagent rewrites the final report for readability. Needs `agents/opus-4-6-writer.md`.
+- `agents/opus-4-6-writer.md` — rewriter subagent pinned to `claude-opus-4-6` (`~/.claude/agents/opus-4-6-writer.md`), used by `use-opus-4-6`
 - `claude/settings.json` — template of `~/.claude/settings.json` (plugin list, model, permissions, UI prefs)
 - `CLAUDE-mac.md` — project `CLAUDE.md` template used on the Mac (documentation standards, lab notebook protocol, general working rules)
 
@@ -22,6 +24,11 @@ Personal Claude Code configuration, kept here so it can be restored on any machi
 ```bash
 mkdir -p ~/.claude/skills
 cp -r skills/deep-planning ~/.claude/skills/
+cp -r skills/use-opus-4-6 ~/.claude/skills/
+
+# the subagent that use-opus-4-6 calls
+mkdir -p ~/.claude/agents
+cp agents/opus-4-6-writer.md ~/.claude/agents/
 ```
 
 ### 2. Settings
