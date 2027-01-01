@@ -1,6 +1,11 @@
 ---
 name: somehow-i-plan
-description: Deep, context-first interrogation of a plan or design before any implementation - you carry the context load, the user answers in one line, and the output is a spec including its decision record. Invoke ONLY when the user names it - "Somehow I Plan", "$somehow-i-plan", "deep planning", "use deep planning", "deep plan this", "用 deep planning", "深入规划", "grill me on this", or /somehow-i-plan. Do NOT invoke it for ordinary planning, design, or "let's build X" requests where the user has not named it; superpowers:brainstorming handles those.
+description: >-
+  Deep, context-first interrogation of a plan or design before any implementation - you carry the context load, the user answers in one line, and the output is a spec including its decision record.
+  Invoke only when the user explicitly requests this skill ("Somehow I Plan", "$somehow-i-plan", "/somehow-i-plan",
+  "deep planning", "use deep planning", "deep plan this", "用 deep planning", "深入规划", or "grill me on this")
+  or when Devogatari delegates planning for a new feature before implementation, including the feature part of a mixed task.
+  That handoff needs no separate user request. Otherwise, leave ordinary planning, design, and "let's build X" requests to superpowers:brainstorming.
 ---
 
 # Somehow I Plan
