@@ -1,9 +1,9 @@
 ---
-name: deep-planning
-description: Deep, context-first interrogation of a plan or design before any implementation - you carry the context load, the user answers in one line, and the output is a spec including its decision record. Invoke ONLY when the user names it - "deep planning", "use deep planning", "deep plan this", "用 deep planning", "深入规划", "grill me on this", or /deep-planning. Do NOT invoke it for ordinary planning, design, or "let's build X" requests where the user has not named it; superpowers:brainstorming handles those.
+name: somehow-i-plan
+description: Deep, context-first interrogation of a plan or design before any implementation - you carry the context load, the user answers in one line, and the output is a spec including its decision record. Invoke ONLY when the user names it - "Somehow I Plan", "$somehow-i-plan", "deep planning", "use deep planning", "deep plan this", "用 deep planning", "深入规划", "grill me on this", or /somehow-i-plan. Do NOT invoke it for ordinary planning, design, or "let's build X" requests where the user has not named it; superpowers:brainstorming handles those.
 ---
 
-# Deep Planning
+# Somehow I Plan
 
 ## Why this exists
 

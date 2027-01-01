@@ -1,0 +1,4 @@
+interface:
+  display_name: "Somehow I Plan"
+  short_description: "开工前梳理设计问题、比较可选方案，并把取舍和验收条件写进规格文档"
+  default_prompt: "请用 $somehow-i-plan 梳理这个功能的设计，先核对已有信息，再和我逐项确认关键决策。"

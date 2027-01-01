@@ -1,6 +1,6 @@
 ---
 name: devogatari
-description: "个人开发工作流（Devogatari）。当用户说“按我的开发流程”“用 Devogatari”“走 dev workflow”，或在软件仓库推进新功能、研究型开发、跨模块重构，或准备、更新、审查 PR 时使用。统筹 Feature 与 Study、仓库结构、Deep Planning、GitHub PR、文档和两层 Labbook。一般代码问答、单纯查资料、零散小修无需自动启动。"
+description: "个人开发工作流（Devogatari）。当用户说“按我的开发流程”“用 Devogatari”“走 dev workflow”，或在软件仓库推进新功能、研究型开发、跨模块重构，或准备、更新、审查 PR 时使用。统筹 Feature 与 Study、仓库结构、Somehow I Plan、GitHub PR、文档和两层 Labbook。一般代码问答、单纯查资料、零散小修无需自动启动。"
 ---
 
 # Devogatari
@@ -32,9 +32,9 @@ description: "个人开发工作流（Devogatari）。当用户说“按我的�
 
 | 触发条件 | 调用 | 带回的结果 |
 | --- | --- | --- |
-| 每个新 Feature，含混合任务中的功能部分 | 在实现前调用已指定的 `deep-planning`（Codex 用 `$deep-planning`，Claude Code 用 `/deep-planning`），遵循其规模判断和决策流程 | 已确认的规格、取舍、验收条件和仍未解决的问题 |
+| 每个新 Feature，含混合任务中的功能部分 | 在实现前调用已指定的 `somehow-i-plan`（Codex 用 `$somehow-i-plan`，Claude Code 用 `/somehow-i-plan`），遵循其规模判断和决策流程 | 已确认的规格、取舍、验收条件和仍未解决的问题 |
 
-用户在设定本流程时明确点名为每个新功能使用 Deep Planning。只准备 PR 或审查已有变更时，直接核对现有设计与实际差异，无需重启规划。已有相应规划就复用并只处理新增决定。纯 Study 按研究问题推进。子 skill 指向的后续工具不可用时，说明缺口，用现有能力补上必要的计划步骤。若缺少用户指定且不可替代的 skill，说明缺失及影响，不声称已执行。
+用户在设定本流程时明确点名为每个新功能使用 Somehow I Plan。只准备 PR 或审查已有变更时，直接核对现有设计与实际差异，无需重启规划。已有相应规划就复用并只处理新增决定。纯 Study 按研究问题推进。子 skill 指向的后续工具不可用时，说明缺口，用现有能力补上必要的计划步骤。若缺少用户指定且不可替代的 skill，说明缺失及影响，不声称已执行。
 
 以后增加子 skill 时，在表中添加触发条件、名称和返回内容即可。实验追踪、数据保存、特定模型的报告细节由独立专业 skill 或项目规范管理。总流程仅链接相关成果，不规定字段、存储工具或额外的追踪步骤。
 
