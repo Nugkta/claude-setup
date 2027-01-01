@@ -1,9 +1,9 @@
 ---
-name: dev-workflow
-description: "个人开发工作流（Dev Workflow）。当用户说“按我的开发流程”“走 dev workflow”，或在软件仓库推进新功能、研究型开发、跨模块重构，或准备、更新、审查 PR 时使用。统筹 Feature 与 Study、仓库结构、Deep Planning、GitHub PR、文档和两层 Labbook。一般代码问答、单纯查资料、零散小修无需自动启动。"
+name: devogatari
+description: "个人开发工作流（Devogatari）。当用户说“按我的开发流程”“用 Devogatari”“走 dev workflow”，或在软件仓库推进新功能、研究型开发、跨模块重构，或准备、更新、审查 PR 时使用。统筹 Feature 与 Study、仓库结构、Deep Planning、GitHub PR、文档和两层 Labbook。一般代码问答、单纯查资料、零散小修无需自动启动。"
 ---
 
-# Dev Workflow
+# Devogatari
 
 负责安排工作、衔接专业 skill、保留决策和交付证据。沿用项目的语言、目录、工具和协作约定。从请求判断本次应走到哪一步。只要求分析、规划或审查时，在相应阶段交付，不写入未要求的文件或启动后续操作。
 

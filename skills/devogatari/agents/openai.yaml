@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devogatari"
+  short_description: "统筹功能开发与研究，维护仓库结构、项目文档、Labbook 和 PR"
+  default_prompt: "请用 $devogatari 推进这项工作，检查仓库结构，按需更新文档和两层 Labbook，每个 PR 核对 README，新增功能时先用 $deep-planning。"
