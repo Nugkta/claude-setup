@@ -1,12 +1,13 @@
 # claude-setup
 
-Personal Claude Code configuration, kept here so it can be restored on any machine.
+Personal Claude Code configuration, kept here so it can be restored on any machine. [Dev Workflow](skills/dev-workflow/SKILL.md) and [Deep Planning](skills/deep-planning/SKILL.md) also work together in Codex.
 
 ## What's in here
 
 ### Skills (`~/.claude/skills/`)
 
-- `skills/deep-planning/` — deep, context-first questioning of a plan or design before implementation; only runs when you name it ("deep planning", `/deep-planning`)
+- [Dev Workflow](skills/dev-workflow/SKILL.md) (`/dev-workflow`) coordinates feature development and research, reviews repository structure, and maintains a labbook and its index. For each PR it checks the root and affected module READMEs and records what changed or why no edit was needed.
+- [Deep Planning](skills/deep-planning/SKILL.md) (`/deep-planning`) clarifies design decisions before implementation. Dev Workflow calls it for new features. You can also request it directly.
 - `skills/writing-experiment-reports/` — writes up a finished experiment or analysis as a report that follows the order you actually worked, in chat, markdown or HTML. `template.html` is the starter for HTML reports.
 - `skills/use-opus-4-6/` — Claude does the thinking, then an Opus 4.6 subagent rewrites the final report for readability. Needs `agents/opus-4-6-writer.md`.
 
@@ -44,7 +45,21 @@ cp -r skills/* ~/.claude/skills/
 cp agents/*.md ~/.claude/agents/
 ```
 
-Copy them together: `use-opus-4-6` needs `opus-4-6-writer`, and the CSF3/Isambard `CLAUDE.md` delegation policy needs `fable-specialist`.
+`use-opus-4-6` needs `opus-4-6-writer`. The CSF3 and Isambard project templates use `fable-specialist`.
+
+#### Install just the development workflow
+
+Run the following from the repository root in Bash. Choose one destination. The commands copy both skills, including the Codex UI metadata in `skills/dev-workflow/agents/openai.yaml`. Back up local edits before replacing an existing copy.
+
+```bash
+dest="$HOME/.claude/skills"
+# For Codex, use this destination instead
+# dest="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$dest"
+cp -R skills/dev-workflow skills/deep-planning "$dest/"
+```
+
+Try `/dev-workflow` in Claude Code or `$dev-workflow` in Codex with a request like “Prepare a PR for the current changes and check the README.”
 
 ### 2. Settings
 
@@ -83,4 +98,4 @@ Copy `scripts/gpu-reserve.sh` and `scripts/gpu-status.sh` to your home directory
 
 ## Updating this repo
 
-When you change something in `~/.claude/` that's worth keeping, copy it back into this repo and commit — there's no automatic sync.
+Copy changes worth keeping from your local skill or configuration directory into a branch here. Sync is manual. In each PR, [note the README impact](.github/pull_request_template.md), including any changes to paths or restore commands.
