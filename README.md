@@ -1,6 +1,6 @@
 # claude-setup
 
-Personal Claude Code configuration, kept here so it can be restored on any machine. [Devogatari](skills/devogatari/SKILL.md) and [Deep Planning](skills/deep-planning/SKILL.md) also work together in Codex.
+Personal Claude Code configuration, kept here so it can be restored on any machine. [Devogatari](skills/devogatari/SKILL.md) and [Somehow I Plan](skills/somehow-i-plan/SKILL.md) also work together in Codex.
 
 ## Repository layout
 
@@ -9,7 +9,7 @@ Copy [skills](skills/) and [subagents](agents/) into the corresponding directori
 ### Skills (`~/.claude/skills/`)
 
 - [Devogatari](skills/devogatari/SKILL.md) (`/devogatari`) coordinates feature development and research, reviews repository structure, and maintains a labbook and its index. For each PR it checks the root and affected module READMEs and records what changed or why no edit was needed.
-- [Deep Planning](skills/deep-planning/SKILL.md) (`/deep-planning`) clarifies design decisions before implementation. Devogatari calls it for new features. You can also request it directly.
+- [Somehow I Plan](skills/somehow-i-plan/SKILL.md) (`/somehow-i-plan`) clarifies design decisions before implementation. Devogatari calls it for new features. You can also request it directly.
 - [Writing experiment reports](skills/writing-experiment-reports/SKILL.md) turns a finished experiment or analysis into a report in the order the work happened. It supports chat, Markdown and a [standalone HTML template](skills/writing-experiment-reports/template.html).
 - [Use Opus 4.6](skills/use-opus-4-6/SKILL.md) has an Opus 4.6 subagent rewrite the final report for readability. It needs the [Opus writer](agents/opus-4-6-writer.md).
 
@@ -52,21 +52,21 @@ cp agents/*.md ~/.claude/agents/
 
 `use-opus-4-6` needs `opus-4-6-writer`. The CSF3 and Isambard project templates use `fable-specialist`.
 
-#### Install Devogatari and Deep Planning
+#### Install Devogatari and Somehow I Plan
 
-Run the following from the repository root in Bash. Choose one destination. The commands copy both skills, including the Codex UI metadata in `skills/devogatari/agents/openai.yaml`. Back up local edits before replacing an existing copy.
+Run the following from the repository root in Bash. Choose one destination. Install both skills from the same commit on each machine so Devogatari can find its planner. Each skill includes Codex UI metadata in `agents/openai.yaml`. Back up local edits before replacing an existing copy.
 
-If you previously installed `dev-workflow`, move that folder outside the skills directory before installing Devogatari. Update any shortcuts or scripts that use the old name.
+When upgrading, move any old `dev-workflow` and `deep-planning` folders outside the skills directory after copying the new pair. Update shortcuts and scripts to use the new names.
 
 ```bash
 dest="$HOME/.claude/skills"
 # For Codex, use this destination instead
 # dest="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$dest"
-cp -R skills/devogatari skills/deep-planning "$dest/"
+cp -R skills/somehow-i-plan skills/devogatari "$dest/"
 ```
 
-Try `/devogatari` in Claude Code or `$devogatari` in Codex with a request like “Prepare a PR for the current changes and check the README.”
+Try `/devogatari` in Claude Code or `$devogatari` in Codex with a request like “Prepare a PR for the current changes and check the README.” To plan a feature separately, use `/somehow-i-plan` in Claude Code or `$somehow-i-plan` in Codex.
 
 ### 2. Settings
 
