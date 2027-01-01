@@ -68,25 +68,21 @@ Try `/dev-workflow` in Claude Code or `$dev-workflow` in Codex with a request li
 
 ### 2. Settings
 
-Copy `claude/settings.json` to `~/.claude/settings.json` (or merge it into an existing one), then fix the two machine-specific placeholders inside it:
+Review the model and permission settings in `claude/settings.json` before copying it to `~/.claude/settings.json` or merging it with an existing file.
 
-- `env.TMPDIR` — point at a tmp dir on the new machine, or delete the key
-- `statusLine.command` — replace the `<ADJUST: path to your bun binary>` placeholder with the output of `which bun` on the new machine (only needed if you use the `claude-hud` statusline)
+For `claude-hud`, run `command -v node` on the target machine. In your local copy, replace the absolute Node path after `exec` in `statusLine.command` with the path you found. If you do not use the status line, omit the `statusLine` section.
 
 ### 3. Plugins
 
-`enabledPlugins` and `extraKnownMarketplaces` in `settings.json` are usually enough for Claude Code to auto-discover and offer to install everything on next launch. If it doesn't, add marketplaces and install plugins manually:
+The following commands mirror the five enabled plugins in `claude/settings.json`. In Claude Code, add any missing marketplaces and install only the plugins you still need.
 
 ```
-/plugin marketplace add anthropics/claude-plugins-official   # superpowers, code-simplifier, discord, frontend-design
-/plugin marketplace add obra/superpowers-marketplace         # superpowers' own marketplace
+/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add jarrodwatts/claude-hud
 /plugin marketplace add openai/codex-plugin-cc
 /plugin marketplace add Nugkta/paper-writer
 
 /plugin install superpowers@claude-plugins-official
-/plugin install code-simplifier@claude-plugins-official
-/plugin install discord@claude-plugins-official
 /plugin install frontend-design@claude-plugins-official
 /plugin install claude-hud@claude-hud
 /plugin install codex@openai-codex
