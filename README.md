@@ -2,26 +2,31 @@
 
 Personal Claude Code configuration, kept here so it can be restored on any machine. [Dev Workflow](skills/dev-workflow/SKILL.md) and [Deep Planning](skills/deep-planning/SKILL.md) also work together in Codex.
 
-## What's in here
+## Repository layout
+
+Copy [skills](skills/) and [subagents](agents/) into the corresponding directories under `~/.claude/`. The [claude](claude/) directory holds settings and project templates to choose from. The [scripts](scripts/) directory contains optional Slurm helpers.
 
 ### Skills (`~/.claude/skills/`)
 
 - [Dev Workflow](skills/dev-workflow/SKILL.md) (`/dev-workflow`) coordinates feature development and research, reviews repository structure, and maintains a labbook and its index. For each PR it checks the root and affected module READMEs and records what changed or why no edit was needed.
 - [Deep Planning](skills/deep-planning/SKILL.md) (`/deep-planning`) clarifies design decisions before implementation. Dev Workflow calls it for new features. You can also request it directly.
-- `skills/writing-experiment-reports/` — writes up a finished experiment or analysis as a report that follows the order you actually worked, in chat, markdown or HTML. `template.html` is the starter for HTML reports.
-- `skills/use-opus-4-6/` — Claude does the thinking, then an Opus 4.6 subagent rewrites the final report for readability. Needs `agents/opus-4-6-writer.md`.
+- [Writing experiment reports](skills/writing-experiment-reports/SKILL.md) turns a finished experiment or analysis into a report in the order the work happened. It supports chat, Markdown and a [standalone HTML template](skills/writing-experiment-reports/template.html).
+- [Use Opus 4.6](skills/use-opus-4-6/SKILL.md) has an Opus 4.6 subagent rewrite the final report for readability. It needs the [Opus writer](agents/opus-4-6-writer.md).
 
 ### Subagents (`~/.claude/agents/`)
 
-- `agents/fable-specialist.md` — Fable subagent for hard reasoning: substantial implementation, architecture, complex debugging, code audits, scientific analysis. The delegation policy in `CLAUDE-csf.md` and `CLAUDE-isam.md` sends work here.
-- `agents/opus-4-6-writer.md` — rewriter subagent pinned to `claude-opus-4-6`, used by `use-opus-4-6`
+- [Fable specialist](agents/fable-specialist.md) handles substantial implementation, architecture, complex debugging, code audits and scientific analysis under the CSF3 and Isambard delegation rules.
+- [Opus writer](agents/opus-4-6-writer.md) is pinned to `claude-opus-4-6` for `use-opus-4-6`.
 
-### Settings and CLAUDE.md templates
+### Claude settings and project templates
 
-- `claude/settings.json` — template of `~/.claude/settings.json` (plugin list, model, permissions, UI prefs)
-- `CLAUDE-mac.md` — project `CLAUDE.md` template used on the Mac (documentation standards, lab notebook protocol, general working rules)
-- `CLAUDE-csf.md` — `CLAUDE.md` template used on CSF3 (UV environment, which model to delegate which work to, fable-specialist delegation policy)
-- `CLAUDE-isam.md` — `CLAUDE.md` template used on Isambard; same structure as `CLAUDE-csf.md`
+[claude/settings.json](claude/settings.json) holds the user settings template for plugins, model selection, permissions and UI preferences. Choose one project template for each environment.
+
+| Environment | Source file | Project instructions |
+| --- | --- | --- |
+| Mac | [CLAUDE-mac.md](claude/templates/CLAUDE-mac.md) | Documentation, feature notes and lab notebooks |
+| CSF3 | [CLAUDE-csf.md](claude/templates/CLAUDE-csf.md) | uv environment and specialist delegation |
+| Isambard | [CLAUDE-isam.md](claude/templates/CLAUDE-isam.md) | uv environment and specialist delegation |
 
 ### Scripts
 
@@ -63,25 +68,21 @@ Try `/dev-workflow` in Claude Code or `$dev-workflow` in Codex with a request li
 
 ### 2. Settings
 
-Copy `claude/settings.json` to `~/.claude/settings.json` (or merge it into an existing one), then fix the two machine-specific placeholders inside it:
+Review the model and permission settings in `claude/settings.json` before copying it to `~/.claude/settings.json` or merging it with an existing file.
 
-- `env.TMPDIR` — point at a tmp dir on the new machine, or delete the key
-- `statusLine.command` — replace the `<ADJUST: path to your bun binary>` placeholder with the output of `which bun` on the new machine (only needed if you use the `claude-hud` statusline)
+For `claude-hud`, run `command -v node` on the target machine. In your local copy, replace the absolute Node path after `exec` in `statusLine.command` with the path you found. If you do not use the status line, omit the `statusLine` section.
 
 ### 3. Plugins
 
-`enabledPlugins` and `extraKnownMarketplaces` in `settings.json` are usually enough for Claude Code to auto-discover and offer to install everything on next launch. If it doesn't, add marketplaces and install plugins manually:
+The following commands mirror the five enabled plugins in `claude/settings.json`. In Claude Code, add any missing marketplaces and install only the plugins you still need.
 
 ```
-/plugin marketplace add anthropics/claude-plugins-official   # superpowers, code-simplifier, discord, frontend-design
-/plugin marketplace add obra/superpowers-marketplace         # superpowers' own marketplace
+/plugin marketplace add anthropics/claude-plugins-official
 /plugin marketplace add jarrodwatts/claude-hud
 /plugin marketplace add openai/codex-plugin-cc
 /plugin marketplace add Nugkta/paper-writer
 
 /plugin install superpowers@claude-plugins-official
-/plugin install code-simplifier@claude-plugins-official
-/plugin install discord@claude-plugins-official
 /plugin install frontend-design@claude-plugins-official
 /plugin install claude-hud@claude-hud
 /plugin install codex@openai-codex
@@ -90,7 +91,9 @@ Copy `claude/settings.json` to `~/.claude/settings.json` (or merge it into an ex
 
 ### 4. CLAUDE.md
 
-Copy the `CLAUDE-<machine>.md` for this machine to wherever that machine's `CLAUDE.md` lives, renamed to `CLAUDE.md`.
+Copy the appropriate file from [claude/templates/](claude/templates/) to the target project's root as `CLAUDE.md`. If the project already has instructions, merge the relevant sections.
+
+**Upgrading an existing checkout?** The three `CLAUDE-*.md` files moved from the repository root to `claude/templates/` with their names and contents unchanged. Update any copy scripts that used the old paths. Existing installed copies need no changes.
 
 ### 5. GPU scripts (Isambard)
 
